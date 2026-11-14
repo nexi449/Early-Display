@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "early_display",
+  "version": "${version}",
+  "name": "Early Display",
+  "description": "An early loading display for Fabric.",
+  "environment": "client",
+  "license": "MIT",
+  "icon": "assets/fabric_early_display/icon.png",
+  "mixins": [
+    "fabric_early_display.mixins.json"
+  ],
+  "entrypoints": {
+    "preLaunch": [
+      "dev.fabricearlydisplay.EarlyDisplayEntrypoint"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=${java_version}"
+  }
+}

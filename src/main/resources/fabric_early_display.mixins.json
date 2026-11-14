@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.fabricearlydisplay.mixin",
+  "compatibilityLevel": "${mixin_compatibility_level}",
+  "mixins": [
+    "EarlyGameEntrypointMixin",
+    "EarlyGameEntrypoint26Mixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
