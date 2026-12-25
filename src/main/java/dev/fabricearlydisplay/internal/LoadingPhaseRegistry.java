@@ -19,7 +19,7 @@ public final class LoadingPhaseRegistry {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Loading phase id must not be blank");
         }
-        validateIcon(iconPng);
+        PngIconValidator.validate(iconPng, "Loading phase icon");
         long sequence = NEXT_ID.incrementAndGet();
         Phase phase = new Phase(sequence, id, initialMessage, iconPng);
         ACTIVE.put(sequence, phase);
@@ -55,39 +55,6 @@ public final class LoadingPhaseRegistry {
             loaderPhase.close();
             loaderPhase = null;
         }
-    }
-
-    private static void validateIcon(byte[] iconPng) {
-        if (iconPng == null) {
-            return;
-        }
-        if (iconPng.length < 24 || iconPng.length > 32 * 1024
-                || iconPng[0] != (byte) 0x89
-                || iconPng[1] != 0x50
-                || iconPng[2] != 0x4E
-                || iconPng[3] != 0x47
-                || iconPng[4] != 0x0D
-                || iconPng[5] != 0x0A
-                || iconPng[6] != 0x1A
-                || iconPng[7] != 0x0A
-                || iconPng[12] != 0x49
-                || iconPng[13] != 0x48
-                || iconPng[14] != 0x44
-                || iconPng[15] != 0x52) {
-            throw new IllegalArgumentException("Loading phase icon must be a PNG no larger than 32 KiB");
-        }
-        int width = readInt(iconPng, 16);
-        int height = readInt(iconPng, 20);
-        if (width < 1 || width > 128 || height < 1 || height > 128) {
-            throw new IllegalArgumentException("Loading phase icon dimensions must be at most 128 by 128");
-        }
-    }
-
-    private static int readInt(byte[] bytes, int offset) {
-        return (bytes[offset] & 0xFF) << 24
-                | (bytes[offset + 1] & 0xFF) << 16
-                | (bytes[offset + 2] & 0xFF) << 8
-                | bytes[offset + 3] & 0xFF;
     }
 
     public static Optional<PhaseSnapshot> current() {

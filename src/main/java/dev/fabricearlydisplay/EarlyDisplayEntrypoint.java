@@ -24,12 +24,14 @@ public final class EarlyDisplayEntrypoint implements PreLaunchEntrypoint {
                 .getModContainer("fabricloader")
                 .map(container -> container.getMetadata().getVersion().getFriendlyString())
                 .orElse("unknown");
+        DisplayLanguage language = DisplayLanguage.load(FabricLoader.getInstance().getGameDir(), LOGGER);
         LoadingPhaseRegistry.reportLoaderPhase("STARTING MINECRAFT");
         LOGGER.info("Starting early display for Minecraft {} with Fabric Loader {}", minecraftVersion, loaderVersion);
         try {
             EarlyWindow.start(config, new DisplayInfo(
                     minecraftVersion,
-                    loaderVersion
+                    loaderVersion,
+                    language
             ));
         } catch (RuntimeException | LinkageError failure) {
             LoadingPhaseRegistry.finishLoaderPhase();

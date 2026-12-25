@@ -1,3 +1,4 @@
+
 package dev.fabricearlydisplay.internal;
 
 import dev.fabricearlydisplay.api.EarlyDisplay;
@@ -35,9 +36,25 @@ class LoadingPhaseRegistryTest {
     void rejectsInvalidProgressAndClosedUpdates() {
         LoadingPhase phase = EarlyDisplay.registerPhase("test:invalid", "Starting");
         assertThrows(IllegalArgumentException.class, () -> phase.update("Bad", Double.NaN));
+        assertThrows(IllegalArgumentException.class, () -> phase.update("Bad", 1, 0));
+        assertThrows(IllegalArgumentException.class, () -> phase.update("Bad", -1, 10));
+        assertThrows(IllegalArgumentException.class, () -> phase.update("Bad", 11, 10));
         phase.close();
         assertThrows(IllegalStateException.class, () -> phase.update("Closed"));
         assertFalse(phase.progress().isPresent());
+    }
+
+    @Test
+    void reportsProgressFromCompletedWorkCounts() {
+        try (LoadingPhase phase = EarlyDisplay.registerPhase("test:counted", "Preparing")) {
+            phase.update("Registering assets", 3, 4);
+
+            assertEquals("Registering assets", phase.message());
+            assertEquals(0.75, phase.progress().orElseThrow());
+
+            phase.update("Finished", 4, 4);
+            assertEquals(1.0, phase.progress().orElseThrow());
+        }
     }
 
     @Test

@@ -17,7 +17,8 @@ record DisplayConfig(
         int backgroundColor,
         boolean memoryInformation,
         boolean loadingInformation,
-        boolean reducedAnimation
+        boolean reducedAnimation,
+        boolean promotionsEnabled
 ) {
     private static final String FILE_NAME = "early-display.properties";
     private static final String LEGACY_FILE_NAME = "fabric-early-display.properties";
@@ -50,7 +51,8 @@ record DisplayConfig(
                 color(values, logger),
                 bool(values, "memory_information", true, logger),
                 bool(values, "loading_information", true, logger),
-                bool(values, "reduced_animation", false, logger)
+                bool(values, "reduced_animation", false, logger),
+                bool(values, "promotions_enabled", true, logger)
         );
         config.save(path, logger);
         return config;
@@ -65,6 +67,7 @@ record DisplayConfig(
         values.setProperty("memory_information", Boolean.toString(memoryInformation));
         values.setProperty("loading_information", Boolean.toString(loadingInformation));
         values.setProperty("reduced_animation", Boolean.toString(reducedAnimation));
+        values.setProperty("promotions_enabled", Boolean.toString(promotionsEnabled));
         try (OutputStream output = Files.newOutputStream(path)) {
             values.store(output, "Early Display settings");
         } catch (IOException exception) {

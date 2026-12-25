@@ -1,0 +1,35 @@
+site_name: Early Display
+site_description: Simple guides and API documentation for the Early Display Fabric mod
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.sections
+    - navigation.top
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Overview: index.md
+  - Installation: install.md
+  - Settings: configuration.md
+  - Using the display: using-the-mod.md
+  - Developer API: api.md
+  - Troubleshooting: help.md

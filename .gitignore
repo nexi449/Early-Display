@@ -4,3 +4,11 @@
 !LICENSE
 !src/
 !src/**
+!docs/
+!docs/**
+!mkdocs.yml
+!.readthedocs.yaml
+*.log
+*.log.*
+logs/
+crash-reports/
