@@ -25,4 +25,4 @@ Built-in interface labels follow the selected Minecraft language when a translat
 
 ## Supported versions
 
-The project builds separate Java-compatible variants for Minecraft **1.21.1–1.21.11** and **26.1–26.3**. Install the JAR matching your Minecraft version and use a compatible Fabric Loader.
+The project builds separate Java-compatible variants for Minecraft **1.21.1–1.21.11** and **26.1–26.4.x**. Install the JAR matching your Minecraft version and use a compatible Fabric Loader.

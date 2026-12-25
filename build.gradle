@@ -1,0 +1,94 @@
+plugins {
+	id "net.fabricmc.fabric-loom" version "${loom_version}" apply false
+	id "net.fabricmc.fabric-loom-remap" version "${loom_version}" apply false
+	id "maven-publish"
+}
+
+def isUnobfuscatedMinecraft = project.minecraft_version.startsWith("26.")
+def targetJavaVersion = isUnobfuscatedMinecraft ? 25 : 21
+def mixinCompatibilityLevel = isUnobfuscatedMinecraft ? "JAVA_25" : "JAVA_21"
+def minimumFabricLoaderVersion = isUnobfuscatedMinecraft ? "0.20.1" : "0.17.3"
+def minecraftVersionRange = isUnobfuscatedMinecraft ? ">=26.1 <26.5" : ">=1.21.1 <=1.21.11"
+def minecraftSeries = isUnobfuscatedMinecraft ? "mc26.x" : "mc1.21.x"
+apply plugin: isUnobfuscatedMinecraft ? "net.fabricmc.fabric-loom" : "net.fabricmc.fabric-loom-remap"
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = "${project.archives_base_name}-${minecraftSeries}"
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	if (project.minecraft_version.startsWith("26.")) {
+		// 26.x uses the un-obfuscated environment and no separate mappings dependency.
+	} else {
+		mappings loom.officialMojangMappings()
+	}
+	if (isUnobfuscatedMinecraft) {
+		implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	} else {
+		modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	}
+
+	// LWJGL is supplied by the Minecraft client at runtime.
+	compileOnly "org.lwjgl:lwjgl:3.3.3"
+	compileOnly "org.lwjgl:lwjgl-glfw:3.3.3"
+	compileOnly "org.lwjgl:lwjgl-opengl:3.3.3"
+	compileOnly "io.github.llamalad7:mixinextras-common:0.4.1"
+	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.4"
+}
+
+processResources {
+	inputs.properties([
+		version: project.version,
+		java_version: targetJavaVersion,
+		mixin_compatibility_level: mixinCompatibilityLevel,
+		fabric_loader_version: minimumFabricLoaderVersion,
+		minecraft_version_range: minecraftVersionRange
+	])
+	filesMatching(["fabric.mod.json", "fabric_early_display.mixins.json"]) {
+		expand(
+			version: project.version,
+			java_version: targetJavaVersion,
+			mixin_compatibility_level: mixinCompatibilityLevel,
+			fabric_loader_version: minimumFabricLoaderVersion,
+			minecraft_version_range: minecraftVersionRange
+		)
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = targetJavaVersion
+	options.encoding = "UTF-8"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+java {
+	sourceCompatibility = JavaVersion.toVersion(targetJavaVersion)
+	targetCompatibility = JavaVersion.toVersion(targetJavaVersion)
+	withSourcesJar()
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.archives_base_name}" }
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+}

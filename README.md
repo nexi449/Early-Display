@@ -39,15 +39,13 @@ try (LoadingPhase phase = EarlyDisplay.registerPhase("example:assets", "Preparin
 }
 ```
 
-For count-based progress, `total` must be positive and `completed` must be between zero and `total`. Report progress only when the mod can measure it; otherwise use `phase.update(message)` so the display stays indeterminate.
-
-See the [developer API guide](docs/api.md) for the full phase and promotion API, and the [documentation home](docs/index.md) for installation and settings.
+For count-based progress, `total` must be positive and `completed` must be between zero and `total`. Report progress only when the mod can measure it; otherwise use `phase.update(message)` so the display stays indeterminate, See the api wiki below!
 
 ---
 
 ## Compatibility
 
-Early Display supports Fabric on Minecraft **1.21.1–1.21.11** (Java 21) and **26.1–26.3** (Java 25). Download the matching JAR variant for your Minecraft version.
+Early Display supports Fabric on Minecraft **1.21.1–1.21.11** (Java 21) and **26.1–26.4.x** (Java 25). Download the matching JAR variant for your Minecraft version.
 
 ---
 
@@ -58,7 +56,8 @@ Early Display supports Fabric on Minecraft **1.21.1–1.21.11** (Java 21) and **
 - [GitHub Repository](https://github.com/nexi449/Early-Display)
 - [Available Versions](https://modrinth.com/mod/early-display/versions)
 - [Contact](https://nexi499.de)
-
+- [Wiki](https://early-display.readthedocs.io/en/latest/)
+- [Api](https://early-display.readthedocs.io/en/latest/api/)
 ## License
 
 Early Display is licensed under the [MIT License](https://github.com/nexi449/Early-Display).
