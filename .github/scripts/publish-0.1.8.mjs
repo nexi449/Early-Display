@@ -96,6 +96,8 @@ const uploadModrinth = async target => {
     version_type: "release",
     loaders: ["fabric"],
     environment: "client_only",
+    featured: false,
+    status: "listed",
     project_id: "E1TRlPoq",
     file_parts: ["file"],
     primary_file: "file"
