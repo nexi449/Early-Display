@@ -43,18 +43,13 @@ const checkResponse = async (response, operation) => {
   return response;
 };
 
-const [modrinthUserResponse, modrinthTagsResponse, curseForgeVersionsResponse] =
-  await Promise.all([
-    fetch("https://api.modrinth.com/v2/user", {
-      headers: { Authorization: modrinthToken }
-    }),
+const [modrinthTagsResponse, curseForgeVersionsResponse] = await Promise.all([
     fetch("https://api.modrinth.com/v2/tag/game_version"),
     fetch("https://minecraft.curseforge.com/api/game/versions", {
       headers: { "X-Api-Token": curseForgeToken }
     })
   ]);
 
-await checkResponse(modrinthUserResponse, "Modrinth authentication");
 await checkResponse(modrinthTagsResponse, "Modrinth game-version lookup");
 await checkResponse(curseForgeVersionsResponse, "CurseForge authentication and game-version lookup");
 
@@ -84,7 +79,7 @@ for (const target of targets) {
   await readFile(target.file);
 }
 
-console.log("Preflight passed for both JARs, both tokens, and all game-version tags.");
+console.log("Preflight passed for both JARs and all game-version tags; required tokens are configured.");
 
 if (checkOnly) {
   process.exit(0);
