@@ -1,8 +1,14 @@
 *
 !.gitignore
+!.github/
+!.github/workflows/
+!.github/workflows/publish-0.1.8.yml
+!.github/scripts/
+!.github/scripts/publish-0.1.8.mjs
 !build.gradle
 !README.md
 !LICENSE
+!CHANGELOG-0.1.8.md
 !src/
 !src/**
 !docs/
