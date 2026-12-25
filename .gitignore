@@ -6,6 +6,13 @@
 !.github/scripts/
 !.github/scripts/publish-0.1.8.mjs
 !build.gradle
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew.bat
+!gradle.properties
+!settings.gradle
 !README.md
 !LICENSE
 !CHANGELOG-0.1.8.md
